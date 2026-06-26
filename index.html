@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz Creator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Dynamic Background -->
+    <div class="background-elements">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <main class="app-container">
+        <!-- App Header -->
+        <header class="glass-panel text-center">
+            <h1><i class="ri-lightbulb-flash-line"></i> QuizForge</h1>
+            <p>Create, share, and conquer your own dynamic quizzes.</p>
+        </header>
+
+        <!-- View 1: Creator -->
+        <section id="creator-view" class="view-section active glass-panel">
+            <div class="view-header">
+                <h2>Create Question</h2>
+                <div class="badge"><span id="total-badge">0</span> Questions Added</div>
+            </div>
+
+            <div class="form-group">
+                <label for="question">Question</label>
+                <input type="text" id="question" placeholder="E.g., What is the capital of France?">
+            </div>
+
+            <div class="options-grid">
+                <div class="form-group">
+                    <label for="opt1">Option 1</label>
+                    <input type="text" id="opt1" placeholder="Option A">
+                </div>
+                <div class="form-group">
+                    <label for="opt2">Option 2</label>
+                    <input type="text" id="opt2" placeholder="Option B">
+                </div>
+                <div class="form-group">
+                    <label for="opt3">Option 3</label>
+                    <input type="text" id="opt3" placeholder="Option C">
+                </div>
+                <div class="form-group">
+                    <label for="opt4">Option 4</label>
+                    <input type="text" id="opt4" placeholder="Option D">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="correct">Correct Answer</label>
+                <div class="select-wrapper">
+                    <select id="correct">
+                        <option value="0">Option 1</option>
+                        <option value="1">Option 2</option>
+                        <option value="2">Option 3</option>
+                        <option value="3">Option 4</option>
+                    </select>
+                    <i class="ri-arrow-down-s-line"></i>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="addQuestion()">
+                    <i class="ri-add-line"></i> Add Question
+                </button>
+                <button class="btn btn-primary" onclick="startQuiz()">
+                    <i class="ri-play-fill"></i> Start Quiz
+                </button>
+                <button class="btn btn-secondary" id="shareBtn" onclick="generateShareLink()">
+                    <i class="ri-share-line"></i> Share Quiz
+                </button>
+            </div>
+
+            <!-- Share Link Container (Hidden by default) -->
+            <div id="share-container" class="share-container hidden mt-4">
+                <p>Share this link with others so they can take your quiz:</p>
+                <div class="share-input-group">
+                    <input type="text" id="share-link-input" readonly>
+                    <button class="btn btn-primary btn-icon" onclick="copyShareLink()" title="Copy Link">
+                        <i class="ri-file-copy-line"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: Quiz Player -->
+        <section id="quiz-view" class="view-section glass-panel hidden">
+            <div class="view-header">
+                <h2>Quiz in Progress</h2>
+                <button class="btn btn-icon" onclick="resetToCreator()" title="Back to Creator">
+                    <i class="ri-arrow-left-line"></i>
+                </button>
+            </div>
+
+            <div id="quizArea" class="quiz-container">
+                <!-- Dynamically populated by JS -->
+            </div>
+
+            <div class="action-buttons mt-4">
+                <button class="btn btn-primary btn-block" onclick="submitQuiz()">
+                    <i class="ri-check-double-line"></i> Submit Answers
+                </button>
+            </div>
+        </section>
+
+        <!-- View 3: Results -->
+        <section id="result-view" class="view-section glass-panel hidden text-center">
+            <div class="result-icon">
+                <i class="ri-trophy-line"></i>
+            </div>
+            <h2>Quiz Complete!</h2>
+
+            <div id="result" class="score-display">
+                <!-- Score populated by JS -->
+            </div>
+
+            <div class="action-buttons mt-4 justify-center" id="result-actions">
+                <button class="btn btn-primary" onclick="retakeQuiz()">
+                    <i class="ri-refresh-line"></i> Retake Quiz
+                </button>
+                <button class="btn btn-secondary" id="back-creator-btn" onclick="resetToCreator()">
+                    <i class="ri-home-4-line"></i> Back to Creator
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
